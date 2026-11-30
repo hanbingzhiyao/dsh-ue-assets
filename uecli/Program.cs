@@ -124,7 +124,7 @@ internal static class Program
             true,
             new VersionContainer(env.Version));
 
-        // 只有洛克王国世界用了自定义加密管线；其它游戏走标准 AES。
+        // 已知会启用自定义加密管线的版本；其它游戏走标准 AES。
         if (env.NeedsCustomCrypto)
             RkwCrypto.Install(provider);
 
@@ -172,7 +172,7 @@ internal static class Program
             new { name = "--game", desc = "按名字/路径片段从 FModel 配置里选游戏" },
             new { name = "--paks", desc = "pak 目录，或游戏根目录（自动向下找 Content/Paks）" },
             new { name = "--key", desc = "AES 主密钥，形如 0x..." },
-            new { name = "--ue", desc = "UE 版本：数字（68812827）或 EGame 名（GAME_RocoKingdomWorld）" },
+            new { name = "--ue", desc = "UE 版本：数字（如 522）或 EGame 枚举名（如 GAME_UE5_3）" },
             new { name = "--mappings", desc = "usmap 映射文件路径，用于蓝图/UMG 反序列化" },
         },
     });
@@ -635,7 +635,7 @@ internal sealed class GameEnv
     public string Source { get; private init; } = "";
 
     public bool NeedsCustomCrypto =>
-        Version == EGame.GAME_RocoKingdomWorld || (int)Version == 68812827;
+        (int)Version == 68812827;
 
     public static GameEnv Resolve(Dictionary<string, string> options)
     {
@@ -754,7 +754,7 @@ internal sealed class GameEnv
         raw = raw.Trim();
         if (long.TryParse(raw, out var numeric)) return (EGame)numeric;
         if (Enum.TryParse<EGame>(raw, true, out var named)) return named;
-        throw new EnvException($"无法识别的 UE 版本 '{raw}'", "用数字版本（如 68812827）或 EGame 名（如 GAME_RocoKingdomWorld）");
+        throw new EnvException($"无法识别的 UE 版本 '{raw}'", "用数字版本（如 522）或 EGame 枚举名（如 GAME_UE5_3）");
     }
 
     private static bool Contains(string? haystack, string needle) =>
