@@ -14,14 +14,14 @@ namespace uecli;
 /// <summary>
 /// 补上 CUE4Parse 1.2.2 缺失的 SM4 分支。
 ///
-/// 洛克王国世界的 54 个 _P.pak，其 index 的 CustomEncryptionData[0] 是 7 或 8，
+/// 某项目的 54 个 _P.pak，其 index 的 CustomEncryptionData[0] 是 7 或 8，
 /// 在策略表里对应「SM4 + keyId 2/3」。NuGet 版 CUE4Parse 的 _algorithms[1] 是
 /// FConfigurableCryptoAlgorithmNotImplemented("SM4")，于是这些包全部挂不上，
 /// 文件索引少 10570 个，蓝图/UMG/补丁资产全部读不到。
 ///
 /// 本类通过 provider.CustomEncryption 委托接管解密（委托调用不会被 JIT 内联，
 /// 比 patch 内部静态方法可靠），并自带一份 SM4 实现。SM4 的 S 盒用 master 分支
-/// FConfigurableCryptoAlgorithmSM4._sbox —— 腾讯魔改过的表，不是标准国密 S 盒
+/// FConfigurableCryptoAlgorithmSM4._sbox —— 项目自定义的表，不是标准国密 S 盒
 /// （256 项里有重复值，故意不做成置换）。
 /// </summary>
 public static class RkwCrypto
@@ -49,7 +49,7 @@ public static class RkwCrypto
         0x18, 0xf0, 0x7d, 0xec, 0x3a, 0xdc, 0x4d, 0x20, 0x79, 0xee, 0x5f, 0x3e, 0xd7, 0xcb, 0x39, 0x48
     ];
 
-    /// <summary>腾讯魔改 S 盒（master 分支 FConfigurableCryptoAlgorithmSM4._sbox），实际解密用这张。</summary>
+    /// <summary>项目自定义 S 盒（master 分支 FConfigurableCryptoAlgorithmSM4._sbox），实际解密用这张。</summary>
     private static readonly byte[] SBox =
     [
         0xD6, 0x90, 0xE9, 0xFE, 0xCC, 0xE1, 0x3D, 0xB7, 0x16, 0xB6, 0x14, 0xC2, 0x28, 0xFB, 0x2C, 0x05,
@@ -272,7 +272,7 @@ public static class RkwCrypto
     }
 
     /// <summary>
-    /// 复刻 CUE4Parse 的 RocoKingdomWorldAes.RocoKingdomWorldDecrypt。
+    /// 复刻 CUE4Parse 中该类项目的 AES 解密入口。
     /// CustomEncryption 委托不会被 JIT 内联，因此这是覆盖官方实现最稳的入口。
     /// </summary>
     public static byte[] Decrypt(byte[] bytes, int beginOffset, int count, bool isIndex, IAesVfsReader reader,
