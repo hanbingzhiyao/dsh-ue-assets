@@ -23,10 +23,6 @@ FModel 仍然有用——用它确认路径、看预览、做人工核对；读�
 ## 安装
 
 ```sh
-# 从 npm（发布后）
-dsh plugin add dsh-ue-assets
-
-# 或直接从本仓库
 dsh plugin add github:hanbingzhiyao/dsh-ue-assets
 ```
 
