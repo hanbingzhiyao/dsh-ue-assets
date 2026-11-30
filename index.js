@@ -73,7 +73,8 @@ const EXE_HINT = [
   '还没找到 uecli.exe。二选一：',
   `  1) 把 uecli.exe 放到 ${join(HOME_DIR, 'uecli.exe')}`,
   '  2) 在插件配置里设置 exePath（或设环境变量 UE_UECLI）指向已构建的 uecli.exe',
-  'uecli.exe 可从本插件 GitHub Release 下载（win-x64 单文件，约 47MB，无需装 .NET）。',
+  'uecli.exe 可从本插件 GitHub Release 下载（win-x64 单文件，约 47MB，无需装 .NET）：',
+  '  https://github.com/hanbingzhiyao/dsh-ue-assets/releases/latest/download/uecli.exe',
 ].join('\n')
 
 /** 把「这次要看哪个游戏」翻成 uecli 的目标参数；密钥只从配置走，不进对话。 */
