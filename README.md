@@ -30,6 +30,7 @@ dsh plugin add github:hanbingzhiyao/dsh-ue-assets
 
 ```powershell
 # 方式 A：从 Release 下载 win-x64 单文件（约 47MB，不需要装 .NET）
+#   https://github.com/hanbingzhiyao/dsh-ue-assets/releases/latest/download/uecli.exe
 #   放到 %USERPROFILE%\.dsh\ue-assets\uecli.exe
 
 # 方式 B：自己构建（需要 .NET 10 SDK）
