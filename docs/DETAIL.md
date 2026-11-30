@@ -73,7 +73,7 @@ FModel 依旧有用：确认路径、看预览、人工核对。读什么、怎�
 | `game` | `''` | 默认目标游戏（名字片段） |
 | `paksDir` | `''` | pak 目录或游戏根目录 |
 | `aesKey` | `''` | AES 主密钥 `0x...`；只在配置里，不进对话 |
-| `ueVersion` | `''` | `68812827` 或 `GAME_RocoKingdomWorld` |
+| `ueVersion` | `''` | 数字版本号（如 `522`）或 EGame 枚举名（如 `GAME_UE5_3`） |
 | `mappings` | `''` | `.usmap`，给蓝图 / UMG 反序列化用 |
 | `outDir` | `~/.dsh/ue-assets/export` | 导出目录 |
 | `timeoutMs` | `180000` | 单次调用超时 |
@@ -82,7 +82,7 @@ FModel 依旧有用：确认路径、看预览、人工核对。读什么、怎�
 
 ## 实测基线
 
-在 **洛克王国：世界（RocoKingdomWorld，UE 68812827）** 上：
+在一个 321 个 pak 的 UE5 手游项目上：
 
 - 321 个 pak 全部挂载，`unloaded: 0`（含 54 个 `_P.pak` 热更补丁包）
 - 路径条目 1,099,343，去重后 799,077 个不同路径
