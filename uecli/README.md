@@ -28,7 +28,7 @@ uecli [info|ls|search|read|export|projects|doctor|selftest] [选项]
 | `--game <片段>` | 目标游戏（匹配 FModel 配置里的名字） |
 | `--paks <目录>` | pak 目录或游戏根目录 |
 | `--key <0x...>` | AES 主密钥 |
-| `--ue <68812827\|GAME_xxx>` | UE 版本 |
+| `--ue <522\|GAME_UE5_3>` | UE 版本 |
 | `--mappings <file.usmap>` | 映射文件（蓝图 / UMG） |
 | `--out <目录>` | 导出目录 |
 | `--limit <n>` | 返回条数上限 |
@@ -51,5 +51,5 @@ uecli [info|ls|search|read|export|projects|doctor|selftest] [选项]
 | `Program.cs` | 命令解析、目标解析（`GameEnv`）、FModel 配置读取、五个读取命令与渲染 |
 | `RkwCrypto.cs` | 表驱动的可配置加密：策略表、密钥派生、SM4（含非标准 S 盒）、AES / MLE 调度 |
 
-`RkwCrypto` 只在目标 UE 版本命中 `GAME_RocoKingdomWorld`（68812827）时安装，
+`RkwCrypto` 只在目标 UE 版本需要自定义加密时安装，
 其它游戏走 CUE4Parse 的标准 AES 流程，避免误伤。
