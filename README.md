@@ -5,7 +5,7 @@
 给 DSH 一个能直接读 Unreal Engine pak 的入口：列目录、搜路径、读资产属性、把纹理导成 PNG、把对象导成 JSON。
 **不需要打开 FModel**，也不需要人在界面里点任何东西。
 
-已在 **洛克王国：世界（RocoKingdomWorld，UE 68812827）** 上实测：
+已在一个真实 UE5 手游项目上实测：
 321 个 pak 全部挂载（含 54 个 `_P.pak` 热更补丁包），去重后 799,077 个路径，单次挂载约 0.9 秒。
 
 ---
@@ -83,7 +83,7 @@ Copy-Item .\publish\uecli.exe "$env:USERPROFILE\.dsh\ue-assets\uecli.exe"
 | `game` | `''` | 默认目标游戏（名字片段）；留空用 FModel 里唯一的那个 |
 | `paksDir` | `''` | pak 目录或游戏根目录；留空从 FModel 推导 |
 | `aesKey` | `''` | AES 主密钥 `0x...`；留空从 FModel 读（只在配置里走，不进对话） |
-| `ueVersion` | `''` | `68812827` 或 `GAME_RocoKingdomWorld` |
+| `ueVersion` | `''` | 数字版本号（如 `522`）或 EGame 枚举名（如 `GAME_UE5_3`） |
 | `mappings` | `''` | `.usmap` 映射文件，用于蓝图 / UMG 反序列化 |
 | `outDir` | `~/.dsh/ue-assets/export` | 导出目录 |
 | `timeoutMs` | `180000` | 单次调用超时 |
