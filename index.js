@@ -27,7 +27,7 @@ const DEFAULTS = {
   paksDir: '',
   /** AES 主密钥（0x...）。留空 = 从 FModel 配置读。 */
   aesKey: '',
-  /** UE 版本：数字（68812827）或 EGame 名（GAME_RocoKingdomWorld）。留空 = 从 FModel 配置读。 */
+  /** UE 版本：数字或 EGame 枚举名。留空 = 从 FModel 配置读。 */
   ueVersion: '',
   /** .usmap 映射文件，用于蓝图 / UMG 反序列化。 */
   mappings: '',
@@ -259,7 +259,7 @@ function defineTool({ name: toolName, description, parameters, render, run }) {
 
 const GAME_PARAM = {
   type: 'string',
-  description: '目标游戏：FModel 配置里的名字片段（如 "洛克"）或游戏根目录。留空用插件配置/唯一游戏。',
+  description: '目标游戏：FModel 配置里的名字片段（如 "我的游戏"）或游戏根目录。留空用插件配置/唯一游戏。',
 }
 
 // ------------------------------------------------------------------ 工具
@@ -304,7 +304,7 @@ function registerTools(ctx) {
     name: 'ue_ls',
     description:
       '列出一个 UE 内容目录下的子目录与文件（单层，不递归）。路径是 pak 内部路径，不带开头的 /，例如 '
-      + '"NRC/Content/NewRoco/Modules/System/Activity"。留空列根。先 ls 再往里走，比直接 search 更能看清结构。',
+      + '"Game/Content/Modules/System/Activity"。留空列根。先 ls 再往里走，比直接 search 更能看清结构。',
     parameters: {
       type: 'object',
       properties: {
@@ -361,7 +361,7 @@ function registerTools(ctx) {
     parameters: {
       type: 'object',
       properties: {
-        path: { type: 'string', description: '资产的 pak 内路径，如 "NRC/Content/.../Ml_WD_PCT_1000073.uasset"。' },
+        path: { type: 'string', description: '资产的 pak 内路径，如 "Game/Content/.../SomeAsset.uasset"。' },
         maxBytes: { type: 'number', description: 'JSON 截断阈值，默认 20000。' },
         game: GAME_PARAM,
       },
@@ -415,10 +415,10 @@ const PROMPT = [
   '本会话装了「UE 资源」插件：可以直接读 Unreal Engine pak 里的资产，不需要打开 FModel。',
   '目标游戏自动从 FModel 配置（%APPDATA%\\FModel\\AppSettings.json）推导；不知道有哪些游戏时先 ue_projects，读写报错时先 ue_doctor。',
   '顺序是 ue_info（确认能挂上）→ ue_ls 摸目录 → ue_search 按名字找 → ue_read 看属性 → ue_export 落盘。',
-  '路径用 pak 内路径（形如 NRC/Content/...），不带开头的 /；ue_read 的 path 带不带 .uasset 都行。',
+  '路径用 pak 内路径（形如 Game/Content/...），不带开头的 /；ue_read 的 path 带不带 .uasset 都行。',
   '每次调用都会重新挂载全部 pak（约 1 秒），所以别拿它当高频循环用；一次要多个结果时调大 limit 而不是连发多次。',
   '纹理用 ue_export 出 PNG（ue_read 只给尺寸元数据），导出后用 read 或 present 交付。',
-  '目标游戏不是洛克王国世界时同样可用：传 game 参数（FModel 里的名字片段）或让用户在插件配置里设 paksDir/aesKey/ueVersion。',
+  '换目标游戏时同样可用：传 game 参数（FModel 里的名字片段）或让用户在插件配置里设 paksDir/aesKey/ueVersion。',
 ].join('\n')
 
 export function apply(ctx, config) {
