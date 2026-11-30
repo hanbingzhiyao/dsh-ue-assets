@@ -1,0 +1,14 @@
+# build output
+bin/
+obj/
+publish/
+*.user
+*.suo
+
+# node
+node_modules/
+package-lock.json
+
+# local artifacts
+export/
+*.log

@@ -1,0 +1,18 @@
+# dsh-ue-assets —— bundle 插入声明
+# 安装：dsh plugin add dsh-ue-assets  （或 plugin_manager action=install_bundle）
+#
+# 全部配置项都是可选的：不填时 uecli 会自己从 FModel 的 AppSettings.json
+# （%APPDATA%\FModel\AppSettings.json 的 PerDirectory 节点）推导 pak 目录、
+# AES 密钥与 UE 版本，所以「FModel 里已经能打开的游戏」开箱即可读。
+- insert:
+    - id: dsh-ue-assets
+      name: dsh-ue-assets
+      config: {}
+      # exePath: ''            # uecli.exe 路径；留空依次找 UE_UECLI 环境变量、~/.dsh/ue-assets/uecli.exe
+      # game: ''               # 默认目标游戏（FModel 配置里的名字片段）；留空 = 唯一的那个
+      # paksDir: ''            # pak 目录或游戏根目录；留空 = 从 FModel 配置推导
+      # aesKey: ''             # AES 主密钥 0x...；留空 = 从 FModel 配置读
+      # ueVersion: ''          # 68812827 或 GAME_RocoKingdomWorld；留空 = 从 FModel 配置读
+      # mappings: ''           # .usmap 映射文件，用于蓝图 / UMG 反序列化
+      # outDir: ''             # 导出目录；留空 = ~/.dsh/ue-assets/export
+      # timeoutMs: 180000      # 单次调用超时（毫秒）

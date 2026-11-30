@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "UE 资源读取",
+    "description": "直接读取任意 Unreal Engine pak 内的资产：自动发现 FModel 里配置的游戏，列目录、搜路径、读属性、把纹理导成 PNG、把对象导成 JSON，全程不用打开 FModel。"
+  }
+}

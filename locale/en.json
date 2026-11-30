@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "UE Asset Reader",
+    "description": "Read assets inside any Unreal Engine pak directly: auto-discovers games configured in FModel, lists directories, searches paths, inspects properties, exports textures to PNG and objects to JSON — without opening FModel."
+  }
+}
