@@ -12,7 +12,7 @@
       # game: ''               # 默认目标游戏（FModel 配置里的名字片段）；留空 = 唯一的那个
       # paksDir: ''            # pak 目录或游戏根目录；留空 = 从 FModel 配置推导
       # aesKey: ''             # AES 主密钥 0x...；留空 = 从 FModel 配置读
-      # ueVersion: ''          # 68812827 或 GAME_RocoKingdomWorld；留空 = 从 FModel 配置读
+      # ueVersion: ''          # 数字或 EGame 枚举名；留空 = 从 FModel 配置读
       # mappings: ''           # .usmap 映射文件，用于蓝图 / UMG 反序列化
       # outDir: ''             # 导出目录；留空 = ~/.dsh/ue-assets/export
       # timeoutMs: 180000      # 单次调用超时（毫秒）
